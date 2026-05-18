@@ -1,5 +1,10 @@
 const WORKS = [
   {
+    cover: 'portfolio/amil black/magnific_casal-de-classe-alta-em-l_2572629243.jpeg',
+    cliente: 'AMIL BLACK',
+    categoria: 'CAMPANHA · AI'
+  },
+  {
     cover: 'portfolio/brunna escher/01-BRAND-BRUNNA-ESCHER-CAPA.jpg',
     cliente: 'BRUNNA ESCHER',
     categoria: 'BRANDING · DIGITAL'
