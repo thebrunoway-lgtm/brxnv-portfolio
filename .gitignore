@@ -1,0 +1,11 @@
+# Source files (PSDs, scripts)
+portfolio/**/_source/
+*.psd
+*.py
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/

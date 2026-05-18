@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tempurá Tipo Kakiague</title>
+<style>
+  :root {
+    --red: #CC0000;
+    --red-dark: #A80000;
+    --white: #FFFFFF;
+    --off-white: #FAF8F5;
+    --text: #1A1A1A;
+    --text-light: #444444;
+    --border: #E0DDD8;
+    --page-w: 297mm;
+    --page-h: 210mm;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #C8C8C8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+  }
+
+  .page {
+    width: var(--page-w);
+    height: var(--page-h);
+    background: var(--off-white);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+  }
+
+  /* ── BANNER TOP ── */
+  .banner {
+    position: relative;
+    width: 100%;
+    height: 88mm;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    overflow: visible;
+  }
+
+  /* diagonal cut at bottom of banner */
+  .banner::after {
+    content: '';
+    position: absolute;
+    bottom: -18px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: var(--red);
+    clip-path: polygon(0 0, 72% 0, 60% 100%, 0 100%);
+    z-index: 2;
+  }
+
+  .title-block {
+    flex: 1;
+    padding: 0 14mm 0 12mm;
+    z-index: 3;
+    position: relative;
+  }
+
+  .title-main {
+    font-family: 'Arial Narrow', Impact, Arial, sans-serif;
+    font-weight: 900;
+    font-size: 52pt;
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+  }
+
+  .title-sub {
+    font-family: 'Arial Narrow', Impact, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 26pt;
+    color: rgba(255,255,255,0.82);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 4px;
+  }
+
+  .title-divider {
+    width: 48px;
+    height: 3px;
+    background: rgba(255,255,255,0.5);
+    margin: 10px 0;
+  }
+
+  .title-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.9);
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  /* photo placeholder — bleeds top */
+  .photo-wrap {
+    position: absolute;
+    right: 10mm;
+    top: -10mm;
+    width: 90mm;
+    height: 108mm;
+    z-index: 10;
+    filter: drop-shadow(-4px 6px 20px rgba(0,0,0,0.38));
+  }
+
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8d5a3 0%, #d4a84b 30%, #b8733a 60%, #8b4513 100%);
+    border-radius: 50% 50% 46% 54% / 48% 52% 48% 52%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 40% 35%, rgba(255,220,120,0.4) 0%, transparent 65%),
+                radial-gradient(ellipse at 70% 70%, rgba(139,69,19,0.5) 0%, transparent 55%);
+  }
+
+  .photo-placeholder svg {
+    width: 36px;
+    height: 36px;
+    opacity: 0.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .photo-placeholder span {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  /* ── BODY GRID ── */
+  .body {
+    position: absolute;
+    top: 88mm;
+    left: 0;
+    right: 0;
+    bottom: 18mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 0;
+    padding-top: 6mm;
+  }
+
+  .col {
+    padding: 4mm 7mm 4mm 8mm;
+    border-right: 1px solid var(--border);
+  }
+
+  .col:last-child {
+    border-right: none;
+  }
+
+  /* section label */
+  .section-label {
+    font-family: 'Arial Narrow', Impact, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 8pt;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--red);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ingredient list */
+  .ingredients {
+    list-style: none;
+    margin-bottom: 6mm;
+  }
+
+  .ingredients li {
+    font-size: 7.5pt;
+    color: var(--text);
+    line-height: 1.55;
+    padding: 2px 0 2px 10px;
+    position: relative;
+  }
+
+  .ingredients li::before {
+    content: '▪';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 7pt;
+    top: 3px;
+  }
+
+  .ingredients li strong {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ── NUMBERED STEPS ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+  }
+
+  .step {
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Arial Narrow', Impact, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 9pt;
+    line-height: 1;
+    margin-top: 1px;
+  }
+
+  .step-text {
+    font-size: 7.2pt;
+    color: var(--text-light);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .step-text strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 18mm;
+    background: var(--white);
+    border-top: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 8mm;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .brand-name {
+    font-family: 'Arial Narrow', Impact, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 8.5pt;
+    color: var(--text);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brand-name.sakura-red { color: var(--red); }
+  .brand-name.small { font-size: 7pt; letter-spacing: 1px; }
+
+  .brand-dot {
+    width: 3px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 50%;
+  }
+
+  /* decorative line between brands */
+  .brand-sep {
+    width: 1px;
+    height: 8mm;
+    background: var(--border);
+  }
+
+  @media print {
+    body { background: none; }
+    .page {
+      box-shadow: none;
+      margin: 0;
+    }
+    @page { size: A4 landscape; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ── BANNER ── -->
+  <div class="banner">
+    <div class="title-block">
+      <div class="title-tag">Receita Especial</div>
+      <div class="title-divider"></div>
+      <div class="title-main">Tempurá</div>
+      <div class="title-sub">Tipo Kakiague</div>
+    </div>
+
+    <!-- photo bleeds above banner -->
+    <div class="photo-wrap">
+      <div class="photo-placeholder">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" stroke="white" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M14 30 Q24 10 34 30" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M10 34 Q24 18 38 34" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+        <span>Foto do Prato</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BODY ── -->
+  <div class="body">
+
+    <!-- COL 1: Molho + Massa -->
+    <div class="col">
+      <div class="section-label">Molho</div>
+      <ul class="ingredients">
+        <li>½ xícara (chá) de água</li>
+        <li>½ xícara (chá) de <strong>Shoyu Sakura Tradicional</strong></li>
+        <li>1 colher (sopa) de <strong>Sake Mirin Kenko</strong></li>
+        <li>1 colher (sopa) de <strong>Gengibre em conserva Sakura</strong></li>
+      </ul>
+
+      <div class="section-label">Massa</div>
+      <ul class="ingredients">
+        <li>2 xícaras (chá) de farinha de trigo</li>
+        <li>2 colheres (sopa) de <strong>Sake Mirin Kenko</strong></li>
+        <li>1 xícara (chá) de água bem gelada</li>
+        <li>1 ovo</li>
+      </ul>
+    </div>
+
+    <!-- COL 2: Recheio -->
+    <div class="col">
+      <div class="section-label">Recheio</div>
+      <ul class="ingredients">
+        <li>2 xícaras (chá) de repolho fatiado em tiras finas</li>
+        <li>2 xícaras (chá) de cenoura fatiada em tiras finas ou ralada</li>
+        <li>½ cebola roxa em tiras finas</li>
+        <li>1 xícara (chá) de vagem fatiada</li>
+        <li>500 g de camarão cozido <em>(opcional)</em></li>
+        <li>Óleo para fritar</li>
+      </ul>
+    </div>
+
+    <!-- COL 3: Modo de Preparo -->
+    <div class="col">
+      <div class="section-label">Modo de Preparo</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">No copo do liquidificador adicione todos os ingredientes do molho, bata em potência média até triturar o <strong>Gengibre em conserva Sakura</strong>. Coloque em uma molheira e reserve.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Prepare a massa. Em uma tigela coloque a farinha, o <strong>Sake Mirin Kenko</strong>, a água e ovo. Mexa bem.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Em outro recipiente, acrescente os ingredientes do recheio. Acrescente a massa e misture. Com uma colher, pegue um pouco dessa mistura e coloque com cuidado no óleo quente para fritar.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Retire o tempurá do óleo, escorra em papel absorvente e repita até finalizar a mistura. Sirva imediatamente acompanhado do molho.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── FOOTER BRANDS ── -->
+  <div class="footer">
+    <div class="brand">
+      <span class="brand-name sakura-red">Sakura</span>
+    </div>
+    <div class="brand-sep"></div>
+    <div class="brand">
+      <span class="brand-name">SAKURA®</span>
+    </div>
+    <div class="brand-sep"></div>
+    <div class="brand">
+      <span class="brand-name small">Sakura Origens</span>
+    </div>
+    <div class="brand-sep"></div>
+    <div class="brand">
+      <span class="brand-name small">Aji No Shoyu</span>
+    </div>
+    <div class="brand-sep"></div>
+    <div class="brand">
+      <span class="brand-name">House</span>
+    </div>
+    <div class="brand-sep"></div>
+    <div class="brand">
+      <span class="brand-name small">Blue Dragon</span>
+    </div>
+    <div class="brand-sep"></div>
+    <div class="brand">
+      <span class="brand-name">Bravo</span>
+    </div>
+    <div class="brand-sep"></div>
+    <div class="brand">
+      <span class="brand-name sakura-red">Cereja</span>
+    </div>
+    <div class="brand-sep"></div>
+    <div class="brand">
+      <span class="brand-name">Kenko</span>
+    </div>
+    <div class="brand-sep"></div>
+    <div class="brand">
+      <span class="brand-name">Missô</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

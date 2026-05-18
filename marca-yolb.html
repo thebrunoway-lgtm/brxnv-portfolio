@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRXNV — YOLB</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .brand-header { padding: 7rem 5% 3rem; }
+        .brand-header-eyebrow { font-size:.6rem; letter-spacing:3px; color:var(--fg-muted); text-transform:uppercase; margin-bottom:1.2rem; display:block; }
+        .brand-header-name { font-family:var(--font-display); font-size:clamp(3rem,10vw,9rem); font-weight:400; letter-spacing:-3px; text-transform:uppercase; line-height:.9; margin-bottom:1.4rem; }
+        .brand-header-meta { font-size:.6rem; letter-spacing:3px; color:var(--fg-muted); text-transform:uppercase; }
+        .brand-gallery { padding:0 5% 8rem; columns:3; column-gap:3px; }
+        .brand-gallery figure { break-inside:avoid; margin:0 0 3px 0; overflow:hidden; cursor:zoom-in; }
+        .brand-gallery figure img { width:100%; display:block; filter:grayscale(.1); transition:transform .7s cubic-bezier(.16,1,.3,1), filter .7s; }
+        .brand-gallery figure:hover img { transform:scale(1.03); filter:grayscale(0); }
+        .lightbox { position:fixed; inset:0; z-index:10001; background:rgba(0,0,0,.96); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s; }
+        .lightbox.is-open { opacity:1; pointer-events:all; }
+        .lb-img { max-width:90vw; max-height:90vh; object-fit:contain; display:block; border:1px solid rgba(255,255,255,.08); }
+        .lb-close { position:absolute; top:1.5rem; right:1.5rem; background:none; border:none; color:rgba(255,255,255,.45); font-size:2.2rem; cursor:pointer; line-height:1; padding:.5rem; transition:color .2s; }
+        .lb-close:hover { color:#fff; }
+        .lb-nav { position:absolute; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(255,255,255,.35); font-size:3rem; cursor:pointer; padding:1rem 1.5rem; line-height:1; transition:color .2s; }
+        .lb-nav:hover { color:#fff; }
+        .lb-prev { left:0; } .lb-next { right:0; }
+        .lb-counter { position:absolute; bottom:1.5rem; left:50%; transform:translateX(-50%); font-size:.58rem; letter-spacing:3px; color:rgba(255,255,255,.28); }
+        @media (max-width:900px) { .brand-gallery { columns:2; } .brand-header { padding:6rem 5% 2.5rem; } }
+        @media (max-width:600px) { .brand-gallery { columns:1; } .brand-header { padding:5.5rem 5% 2rem; } .brand-header-name { letter-spacing:-1.5px; } }
+    </style>
+</head>
+<body class="portfolio-page">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <nav class="port-nav" aria-label="Navegação">
+        <a href="portfolio.html" class="port-nav-back">← PORTFOLIO</a>
+        <span class="port-nav-label">MARCA PRÓPRIA · EDITORIAL</span>
+    </nav>
+    <header class="brand-header">
+        <span class="brand-header-eyebrow">07 / 08</span>
+        <h1 class="brand-header-name">YOLB</h1>
+        <p class="brand-header-meta">Brand Identity · Editorial · Content · Merch</p>
+    </header>
+    <main class="brand-gallery" aria-label="Galeria YOLB">
+        <figure><img src="portfolio/yolb/feature.jpg" alt="YOLB — feature" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/mug.jpg" alt="YOLB — Caneca" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/note 1.jpg" alt="YOLB — Note 1" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/note 2.jpg" alt="YOLB — Note 2" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/bracelet.jpg" alt="YOLB — Pulseira" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/pendrive.jpg" alt="YOLB — Pendrive" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/wppdell.jpg" alt="YOLB — Wallpaper" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/notye.jpg" alt="YOLB — Note variação" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/fps.jpg" alt="YOLB — Post FPS" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/evga/evga.jpg" alt="YOLB — Post EVGA" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/cbn/c b n.jpg" alt="YOLB — Post CBN" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/name/your last build.jpg" alt="YOLB — Post Your Last Build" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/yolb/ylb.co.jpg" alt="YOLB — ylb.co" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/intel/intel.jpg" alt="YOLB — Intel 1" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/intel/intel-2.jpg" alt="YOLB — Intel 2" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/intel/intel-3.jpg" alt="YOLB — Intel 3" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/intel/intel-4.jpg" alt="YOLB — Intel 4" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/intel/intel-5.jpg" alt="YOLB — Intel 5" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/intel/intel-6.jpg" alt="YOLB — Intel 6" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/9070xt/9070xt.jpg" alt="YOLB — RX 9070 XT 1" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/9070xt/9070xt-2.jpg" alt="YOLB — RX 9070 XT 2" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/9070xt/9070xt-3.jpg" alt="YOLB — RX 9070 XT 3" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/9070xt/9070xt-4.jpg" alt="YOLB — RX 9070 XT 4" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/9800x3d/9800x3d.jpg" alt="YOLB — Ryzen 9800X3D 1" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/9800x3d/9800x3d-2.jpg" alt="YOLB — Ryzen 9800X3D 2" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/9800x3d/9800x3d-3.jpg" alt="YOLB — Ryzen 9800X3D 3" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/9800x3d/9800x3d-4.jpg" alt="YOLB — Ryzen 9800X3D 4" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/pbo/pbo.jpg" alt="YOLB — PBO 1" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/pbo/pbo-2.jpg" alt="YOLB — PBO 2" loading="lazy"></figure>
+        <figure><img src="portfolio/yolb/posts/pbo/pbo-3.jpg" alt="YOLB — PBO 3" loading="lazy"></figure>
+    </main>
+    <div class="lightbox" id="lb" aria-hidden="true" role="dialog" aria-modal="true">
+        <button class="lb-close" id="lb-close" aria-label="Fechar">×</button>
+        <button class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">‹</button>
+        <img class="lb-img" id="lb-img" src="" alt="">
+        <button class="lb-nav lb-next" id="lb-next" aria-label="Próxima">›</button>
+        <span class="lb-counter" id="lb-counter"></span>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCounter=document.getElementById('lb-counter'),figs=Array.from(document.querySelectorAll('.brand-gallery figure'));let cur=0;
+        function openLb(i){cur=i;lbImg.src=figs[i].querySelector('img').src;lbImg.alt=figs[i].querySelector('img').alt;lb.classList.add('is-open');lb.removeAttribute('aria-hidden');lbCounter.textContent=(cur+1)+' / '+figs.length;}
+        function closeLb(){lb.classList.remove('is-open');lb.setAttribute('aria-hidden','true');}
+        function prev(){openLb((cur-1+figs.length)%figs.length);}function next(){openLb((cur+1)%figs.length);}
+        figs.forEach((fig,i)=>fig.addEventListener('click',()=>openLb(i)));
+        document.getElementById('lb-close').addEventListener('click',closeLb);
+        document.getElementById('lb-prev').addEventListener('click',e=>{e.stopPropagation();prev();});
+        document.getElementById('lb-next').addEventListener('click',e=>{e.stopPropagation();next();});
+        lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+        document.addEventListener('keydown',e=>{if(!lb.classList.contains('is-open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')prev();if(e.key==='ArrowRight')next();});
+        figs.forEach(fig=>{fig.addEventListener('mouseenter',()=>document.body.classList.add('cur-hover'));fig.addEventListener('mouseleave',()=>document.body.classList.remove('cur-hover'));});
+    </script>
+</body>
+</html>
