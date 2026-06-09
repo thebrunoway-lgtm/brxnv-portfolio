@@ -104,6 +104,17 @@
 
 ---
 
+## Notas técnicas (do código-fonte da página)
+
+A inspeção do HTML revelou apenas o invólucro da página — o conteúdo é renderizado no cliente. Ainda assim, alguns pontos relevantes:
+
+- **Stack:** SPA em **Angular** servida pelo CMS **Lumis Portal**. As seções são montadas via JavaScript após o carregamento → atenção a **SEO/indexação** (conteúdo não vem no HTML inicial) e a **performance percebida** (tempo até o conteúdo aparecer).
+- **Tipografia da marca:** fonte **`Aestetico`** — referência para harmonizar o sistema visual da proposta.
+- **SEO/Social frágil:** `meta description` genérica ("Uma experiência diferenciada em saúde") e Open Graph mínimo. Oportunidade de enriquecer título, descrição e imagem de compartilhamento.
+- **Recomendação:** avaliar **SSR/pré-renderização** (ou *meta tags* dinâmicas) para que buscadores e prévias de link enxerguem o conteúdo das seções.
+
+---
+
 ## Próximos passos sugeridos
 
 1. **Quick wins:** transformar Canais em ações de 1 clique e enxugar o hero (impacto alto, esforço baixo).
