@@ -1,10 +1,28 @@
 # Concierge SulAmérica — Análise & Revisão de Site
 
 **Site analisado:** Concierge | SulAmérica — `portal.sulamericaseguros.com.br/concierge`
-**Contexto:** serviço de atendimento premium para beneficiários dos planos Prestige, Executivo e Especial Mais (carteiras PME Mais e Empresarial). Atendimento 24/7 por central, e-mail e WhatsApp, Sala VIP no Hospital Albert Einstein e assessoria na Maternidade São Luiz Star.
-**Objetivo do documento:** organizar as considerações iniciais e consolidar uma revisão por seção, com foco em consistência visual, clareza de UX e conversão (incluindo potencial de *upsell*).
+**Público:** beneficiários dos planos Especial Mais, Especial Mais Vital, Executivo e Prestige (carteiras PME, PME Mais e Empresarial).
+**Base da revisão:** DOM renderizado da home (Angular 12 / CMS Lumis) + observações de campo + boas práticas de UX/conversão/acessibilidade.
 
-> Nota: o portal bloqueia inspeção automatizada; a revisão cruza as observações de campo com a estrutura pública conhecida do serviço e boas práticas de UX/conversão.
+> Esta versão substitui a análise preliminar: agora está ancorada no código real da página, não em suposições.
+
+---
+
+## Estrutura real da página (ordem das seções)
+
+1. **Header** — logo, menu (Sobre · Rede Referenciada · Serviços e Diferenciais · Conciergeria), botão "Área logada".
+2. **Hero** — vídeo de fundo em loop (desktop + versão mobile), gradientes. **Sem headline e sem CTA.**
+3. **Disclaimer** — texto pequeno sobre elegibilidade ao serviço.
+4. **Vídeo institucional** — frase "A SulAmérica te convida a viver uma experiência diferenciada em saúde" + vídeo do YouTube.
+5. **Websérie "1 ano"** — episódio 1 em destaque + episódios 2 a 5 em grade (embeds YouTube com `controls=0`).
+6. **Serviços e Diferenciais** — 3 cards-teaser (Seguro Viagem, Vacinas, Check-up) → subpágina `/servicos-diferenciais`.
+7. **Serviço de Conciergeria** — 4 cards-conceito (Canais de relacionamento · Propósito · Serviços oferecidos · Acolhimento).
+8. **Sala VIP** — Albert Einstein/SP e Vila Nova Star/SP (fotos, vídeo, endereço, telefone, horário).
+9. **Assessoria exclusiva** — Maternidade São Luiz Star/SP e Copa Star/RJ.
+10. **Banner App** — download do app SulAmérica Saúde (Google Play / App Store).
+11. **FAQ** — 4 perguntas em acordeão.
+12. **Canais de Atendimento** — 2 cards cinza: 4004-3361 (Central Concierge) e 3004-9723 (WhatsApp).
+13. **Footer** — institucional, central de atendimento (vários telefones), redes sociais, texto legal/ANS.
 
 ---
 
@@ -12,112 +30,143 @@
 
 | # | Seção | Diagnóstico | Prioridade |
 |---|-------|-------------|------------|
-| 1 | Cabeçalho / Menu | Manter, melhorar diagramação e centralização | Baixa |
-| 2 | Banner / Hero | Reduzir a uma frase + CTA; mover o resto para claims | Média |
-| 3 | Vídeo | Bom material, ajustes finos para consistência visual | Baixa |
-| 4 | Websérie | Elevar produção e criar UI mais atrativa e convidativa | Alta |
-| 5 | Serviços & Diferenciais | Cards sem função clara; transformar em comparativo de planos com upsell | **Alta** |
-| 6 | Conciergeria | Ilustrar visualmente cada um dos 4 serviços | Média |
-| 7 | Canais de Atendimento | Levar ao canal certo em 1 clique, não apenas listar dados | **Alta** |
+| 1 | Header / Menu | Funciona; refinar diagramação, centro óptico e estado sticky | Baixa |
+| 2 | Hero | **Não tem frase nem CTA** — só vídeo. Adicionar headline + CTA | **Alta** |
+| 3 | Vídeo institucional | Bom; ajustes finos de consistência visual | Baixa |
+| 4 | Websérie | Grade de embeds YouTube; elevar produção e criar UI editorial | Alta |
+| 5 | Serviços & Diferenciais | 3 teasers na home; a subpágina tem cards com tags de plano sem filtro → virar comparativo com upsell | **Alta** |
+| 6 | Conciergeria | 4 cards-conceito; ilustrar visualmente e dar ação | Média |
+| 7 | Sala VIP / Assessoria | Rico em conteúdo; padronizar e tornar acionável (mapa, agendar) | Média |
+| 8 | FAQ | Bom; telefones embutidos deveriam ser clicáveis | Baixa |
+| 9 | Canais de Atendimento | Texto puro, **sem clique** → ações de 1 toque (tel:/wa.me) | **Alta** |
+| – | Técnico / A11y | Bug `arial-label`, telefones inconsistentes, peso de iframes/tracking | **Alta** |
 
 ---
 
-## 1. Cabeçalho / Menu
+## 1. Header / Menu
 
-**Observação.** O menu no cabeçalho funciona e pode ser mantido.
+**O que existe.** Logo, menu desktop (Sobre · Rede Referenciada · Serviços e Diferenciais · Conciergeria), botão "Área logada" e botão de menu mobile. O header usa `transform: translateY` no scroll.
 
 **Revisão.**
-- Rever a **diagramação e o alinhamento** dos itens — encontrar o centro óptico ideal e padronizar espaçamentos.
-- Garantir hierarquia clara entre marca, navegação e CTA principal (o CTA do Concierge deveria estar sempre visível no header).
-- Validar estado *sticky* e contraste sobre o vídeo/hero (legibilidade ao rolar).
+- Refinar **alinhamento e centro óptico** dos itens e padronizar espaçamentos.
+- Garantir **contraste/legibilidade** do menu sobre o vídeo do hero (gradiente de apoio ao topo).
+- Validar o comportamento *sticky*/translate ao rolar — evitar "pulos" do header.
+- "Área logada" é o único CTA do topo; vale avaliar um CTA de **acionar o Concierge** sempre visível.
 
 ---
 
-## 2. Banner / Hero
+## 2. Hero  ⭐ prioridade
 
-**Observação.** Manter o banner com **uma frase forte + CTA**. As demais informações que hoje se acumulam no banner devem migrar para uma seção logo abaixo, em formato de **claims**.
+**O que existe.** Apenas vídeo de fundo (desktop + mobile) com gradientes. **Nenhum texto, headline ou CTA** dentro do banner. Logo abaixo, um disclaimer pequeno de elegibilidade.
 
 **Revisão.**
-- Hero enxuto: headline + subheadline curta + 1 CTA primário (ex.: "Falar com meu Concierge").
-- Criar uma faixa de **claims** abaixo (3–4 blocos curtos: "24h por dia", "Atendimento dedicado", "Sala VIP Einstein", "Sem custo adicional"), com ícones consistentes.
-- Isso alivia a carga cognitiva do banner e melhora o ritmo de leitura da página.
+- O hero hoje não comunica proposta de valor nem oferece ação. Adicionar **headline curta + subheadline + 1 CTA primário** (ex.: "Falar com meu Concierge").
+- Criar uma faixa de **claims** logo abaixo (ex.: "24h, todos os dias" · "Atendimento dedicado" · "Sala VIP Einstein" · "Sem custo adicional").
+- Pequeno detalhe técnico: as duas `<source>` do vídeo `.webm` estão com `type="video/mp4"` — corrigir para `video/webm`.
 
 ---
 
-## 3. Vídeo
+## 3. Vídeo institucional
 
-**Observação.** Há um bom vídeo; pode ser reformulado, mas com **poucas mudanças** — o foco é consistência visual.
+**O que existe.** Frase "A SulAmérica te convida a viver uma experiência diferenciada em saúde" + vídeo do YouTube incorporado.
 
 **Revisão.**
-- Manter o conteúdo; ajustar **moldura, tipografia de legendas e paleta** para casar com o novo sistema visual.
-- Padronizar capa/poster, controles e proporção em desktop e mobile.
-- Considerar autoplay silencioso com *fallback* de poster para performance.
+- Conteúdo bom; manter. Harmonizar **moldura, tipografia e paleta** com o novo sistema visual.
+- Usar uma **fachada (lazy facade)** de YouTube (carregar o iframe só ao clicar) — ganho real de performance.
 
 ---
 
-## 4. Websérie
+## 4. Websérie "1 ano"
 
-**Observação.** A produção merece **mais glamour**. Criar uma **UI mais atrativa, intuitiva e convidativa**, que estimule o beneficiário a cuidar da própria saúde.
+**O que existe.** Texto de contexto + episódio 1 em destaque (com sinopse) + episódios 2 a 5 em grade. Todos são embeds do YouTube com `controls=0`.
 
 **Revisão.**
-- Tratar a websérie como uma **vitrine editorial**, não uma lista de vídeos: capas com arte, episódio em destaque, progressão clara.
-- UI de player mais sofisticada (miniaturas, títulos, duração, "próximo episódio").
-- Tom **convite ao cuidado**: chamada emocional + CTA suave ("Comece pelo episódio 1").
-- Consistência total com a direção de arte do hero e do vídeo.
+- Tratar como **vitrine editorial**, não grade de iframes: capas com arte, episódio em destaque, "próximo episódio", duração.
+- Player próprio/fachada para não carregar 5 iframes do YouTube de uma vez (performance + consistência visual).
+- Tom de **convite ao cuidado**: chamada emocional + CTA suave ("Comece pelo episódio 1").
+- `controls=0` sem player customizado prejudica usabilidade — repensar controles.
 
 ---
 
 ## 5. Serviços & Diferenciais  ⭐ prioridade
 
-**Observação.** Hoje os serviços e diferenciais aparecem como **cards soltos**, como se fossem produtos, mas **sem interação** — apenas *tags* indicando qual plano possui aquele serviço. **Não há filtro**, e a finalidade fica confusa.
-
-**Hipótese.** A página tem potencial muito além de ilustrar benefícios: pode **levar à conversão**.
+**O que existe.** Na home, 3 cards-teaser (Seguro Viagem Internacional, Vacinas, Check-up), cada um com botão "Confira" para subpáginas. O aviso "podem variar de acordo com plano e localidade" e o botão "Confira todos os serviços e diferenciais" levam à subpágina `/servicos-diferenciais` — onde estão os cards com **tags de plano, sem filtro** (ponto levantado na observação de campo).
 
 **Revisão / proposta.**
-- Transformar a seção em uma **tabela/grade comparativa entre os planos** (Prestige × Executivo × Especial Mais), tornando as *tags* funcionais.
+- Na **subpágina**, transformar os cards em **grade comparativa entre os planos** (Prestige × Executivo × Especial Mais), tornando as *tags* funcionais.
 - Adicionar **filtro** ("ver o que meu plano oferece" / "comparar planos").
-- Desenhar um caminho de **upsell**: deixar evidente o que o beneficiário ganharia ao subir de plano, com CTA de contato/simulação.
-- Cada serviço com microcopy de benefício (o *ganho*, não só o nome).
+- Desenhar trilha de **upsell**: deixar claro o ganho ao subir de plano + CTA de contato/simulação.
+- Na home, os 3 teasers podem ganhar microcopy de **benefício** (o ganho, não só o nome).
 
 ---
 
-## 6. Conciergeria (os 4 serviços)
+## 6. Serviço de Conciergeria
 
-**Observação.** Explorar melhor cada um dos **4 serviços** expostos, **ilustrando visualmente** cada um.
+**O que existe.** 4 cards com ícone: **Canais de relacionamento** (24h, central/email/WhatsApp), **Propósito**, **Serviços oferecidos** (reembolso, agendamento, vagas em hospital, indicação de médicos, importação de medicamentos), **Acolhimento**.
 
 **Revisão.**
-- Dar a cada serviço uma **identidade visual própria** (ícone/ilustração + cena de uso).
-- Estrutura por serviço: título → o que resolve → como acionar.
-- Conectar diretamente com a seção de **Canais** (cada serviço aponta para o canal certo de acionamento).
+- Dar **identidade visual própria** a cada card (ilustração + cena de uso) em vez de ícone genérico.
+- "Serviços oferecidos" concentra 5 serviços num parágrafo — vale **destrinchar** cada um (o que resolve → como acionar).
+- Conectar cada item ao **canal certo de acionamento** (liga direto com a seção Canais).
 
 ---
 
-## 7. Canais de Atendimento  ⭐ prioridade
+## 7. Sala VIP / Assessoria exclusiva
 
-**Observação.** Hoje os dados estão "largados" na página. O ideal é **levar o beneficiário ao canal correto em um clique**, não apenas exibir informações de contato.
+**O que existe.** Blocos ricos para Albert Einstein/SP, Vila Nova Star/SP, Maternidade São Luiz Star/SP e Copa Star/RJ — fotos, vídeo, endereço, telefone e horário.
 
 **Revisão.**
-- Substituir a lista estática por **ações diretas**: botões "Abrir WhatsApp", "Ligar agora", "Enviar e-mail" com *deep links* (`wa.me`, `tel:`, `mailto:`).
-- Opcional: um **roteador de intenção** ("Como podemos ajudar?" → reembolso, agendamento, vaga em hospital, 2ª opinião) que encaminha ao canal/serviço certo.
-- Reforçar a disponibilidade **24h** e o tempo de resposta esperado em cada canal.
-- Garantir que mobile abra app/discador nativamente.
+- Padronizar os cards (Copa Star está marcado `no-mobile` — alguns blocos não aparecem no mobile; revisar).
+- Tornar acionável: **"Ver no mapa"** (link Maps), telefone clicável (`tel:`), e-mail `mailto:` (já há um na Copa Star).
+- Corrigir os atributos `arial-label` (typo) nas imagens — ver Notas técnicas.
 
 ---
 
-## Notas técnicas (do código-fonte da página)
+## 8. FAQ
 
-A inspeção do HTML revelou apenas o invólucro da página — o conteúdo é renderizado no cliente. Ainda assim, alguns pontos relevantes:
+**O que existe.** 4 acordeões: acessar serviços, reembolso, rede referenciada, autorizações.
 
-- **Stack:** SPA em **Angular** servida pelo CMS **Lumis Portal**. As seções são montadas via JavaScript após o carregamento → atenção a **SEO/indexação** (conteúdo não vem no HTML inicial) e a **performance percebida** (tempo até o conteúdo aparecer).
-- **Tipografia da marca:** fonte **`Aestetico`** — referência para harmonizar o sistema visual da proposta.
-- **SEO/Social frágil:** `meta description` genérica ("Uma experiência diferenciada em saúde") e Open Graph mínimo. Oportunidade de enriquecer título, descrição e imagem de compartilhamento.
-- **Recomendação:** avaliar **SSR/pré-renderização** (ou *meta tags* dinâmicas) para que buscadores e prévias de link enxerguem o conteúdo das seções.
+**Revisão.**
+- Bom recurso. Os **telefones dentro das respostas** (4004-3361, WhatsApp 3004-9723) deveriam ser **links clicáveis**.
+- Marcação semântica: o conteúdo do acordeão está dentro de `<a>` sem `href` — trocar por elemento não interativo.
+
+---
+
+## 9. Canais de Atendimento  ⭐ prioridade
+
+**O que existe.** 2 cards cinza com texto puro: **4004-3361** (Central de relacionamento Concierge) e **3004-9723** (WhatsApp). Sem nenhuma ação de clique.
+
+**Revisão.**
+- Transformar em **ações diretas**: "Ligar agora" (`tel:40043361`), "Abrir WhatsApp" (`wa.me/55...`), "Enviar e-mail" (`mailto:`).
+- Opcional: **roteador de intenção** ("Como podemos ajudar?" → reembolso, agendamento, vaga em hospital, 2ª opinião) que encaminha ao canal certo.
+- Reforçar **24h** e tempo de resposta por canal.
+
+---
+
+## 10. Consistência de contato (transversal)
+
+Os mesmos contatos aparecem em **4 lugares** (card Conciergeria, FAQ, seção Canais e footer), em **formatos diferentes**: "3004-9723", "11 3004-9723", "WhatsApp 3004-9723". O footer ainda lista 4004-5900, 0800-970-0500, Ouvidoria e SAC.
+
+**Revisão.** Definir uma **fonte única** de números/rotulagem e padronizar formato e ordem em todos os pontos. Todo telefone/WhatsApp deve ser clicável.
+
+---
+
+## Notas técnicas (do DOM renderizado)
+
+- **Stack:** Angular **12.0.5** sobre CMS **Lumis**. Conteúdo renderizado no cliente → atenção a **SEO/indexação** e tempo até conteúdo visível.
+- **Acessibilidade — bug real:** vários `<span>` de imagem usam **`arial-label`** (typo) em vez de `aria-label` — o leitor de tela ignora. Corrigir todas as ocorrências.
+- **Semântica:** conteúdo de acordeões e alguns blocos dentro de `<a>` sem `href`; imagens são `<span>` com background — preferir `<img>`/`alt` ou `role`/`aria` corretos.
+- **Performance:** ~7 iframes do YouTube carregando de imediato + **Microsoft Clarity (2 tags)**, **Datadog RUM**, **Google Analytics**, **GTM** e **Hotjar**. Avaliar fachadas de YouTube e revisar a quantidade de tags de tracking.
+- **SEO/Social:** `meta description` genérica ("Uma experiência diferenciada em saúde") e OG mínimo — enriquecer título, descrição e imagem; avaliar SSR/pré-renderização.
+- **Vídeo do hero:** `<source>` `.webm` declarada como `type="video/mp4"` — corrigir.
+- **Tipografia da marca:** fonte **`Aestetico`** — referência para o sistema visual da proposta.
 
 ---
 
 ## Próximos passos sugeridos
 
-1. **Quick wins:** transformar Canais em ações de 1 clique e enxugar o hero (impacto alto, esforço baixo).
-2. **Estratégico:** redesenhar Serviços & Diferenciais como comparativo de planos com trilha de upsell.
+1. **Quick wins (alto impacto, baixo esforço):** headline + CTA no hero · Canais e telefones clicáveis (`tel:`/`wa.me`/`mailto:`) · corrigir `arial-label`.
+2. **Estratégico:** redesenhar a subpágina Serviços & Diferenciais como comparativo de planos com trilha de upsell.
 3. **Branding/conteúdo:** elevar a UI da websérie e harmonizar vídeo/hero na nova direção de arte.
-4. **Sistema:** padronizar ícones, espaçamentos e tipografia em todas as seções para consistência.
+4. **Performance:** fachadas de YouTube e revisão das tags de tracking.
+5. **Sistema:** padronizar ícones, espaçamentos, tipografia e a **fonte única de contatos** em todas as seções.
