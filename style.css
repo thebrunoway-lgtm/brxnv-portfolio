@@ -683,7 +683,7 @@ p.sub-line:hover::after {
 
     .about-exp { flex-direction: column; gap: 2.5rem; padding: 4rem 5%; }
     .ai-block { width: 100%; }
-    .ai-tools-list { flex-direction: row; gap: 2rem; }
+    .ai-tools-list { flex-direction: column; gap: 1.3rem; align-items: flex-start; }
     .section-box { padding: 2rem; }
     .section-box-head h2 { font-size: 1.8rem; }
 
