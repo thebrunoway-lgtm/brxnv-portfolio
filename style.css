@@ -330,6 +330,8 @@ p.sub-line:hover::after {
     cursor: default;
     user-select: none;
 }
+/* wordmark da SulAmérica é mais larga que os outros logos — reduz 30% */
+.brand-logo-img[alt="SulAmérica"] { height: 25px; }
 
 .brands-marquee:hover .brand-logo-img      { opacity: 0.2; }
 .brands-marquee:hover .brand-logo-img:hover {
